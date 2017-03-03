@@ -58,7 +58,7 @@ hast has two server class, `unix_server` and `tcp_server`. `unix_server` open an
 
 ## Methods (Only for `unix_server`)
 
-* **init** (*const char\** file_name, *short int unsigned* max = 0)
+* **init** (*const char** file_name, *short int unsigned* max = 0)
   * Server build a unix-domain socket to receive connection. Socket file will be the same with `file_name` with `.socket` extension. `max` stand for maximum amount of thread can this server use. Default is unlimit.
   * Return: ( *bool* )
 
