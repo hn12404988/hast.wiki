@@ -35,15 +35,15 @@ hast has two server class, `unix_server` and `tcp_server`. `unix_server` open an
   * Thread call this method when it are ready to be recycled. 
   * Return: ( *void* )
 
-* **echo_back_msg** (*const short int* `socket_index`, *const char** `msg`)
+* **echo_back_msg** (*const int* `socket_index`, *const char** `msg`)
   * Send message (`msg`) as reply to client.  
   * Return: ( *void* )
 
-* **echo_back_msg** (*const short int* `socket_index`, *std::string* &`msg`)
+* **echo_back_msg** (*const int* `socket_index`, *std::string* &`msg`)
   * Send message (`msg`) as reply to client.  
   * Return: ( *void* )
 
-* **echo_back_error** (*const short int* `socket_index`, *std::string* `msg`)
+* **echo_back_error** (*const int* `socket_index`, *std::string* `msg`)
   * Send error message (`msg`) as reply to client. Message will be look like:
     **0{Error:`msg`}**
   * Return: ( *void* )
