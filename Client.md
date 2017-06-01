@@ -11,15 +11,15 @@ hast has two client class, `client_core` and `client_thread`. `client_core` is t
 |   2    | Fail on sending     | Authority Issues                              |
 |   3    | Node return error   | Node crash while processing                   |
 |   4    | No reply            | Client need to wait longer                    |
-|   5    | client_thread jam   | Something wrong while client_thread receiving |
-|   6    | Fail on epoll       | Socket problem                                |
-|   7    | Invalid message     | Sending message has wrong format              |
-|   8    | Runners are all busy| client_thread need more runners               |
-|   9    | Fail on join thread | client_thread fail on recycling thread        |
-|   10   | epoll return error  | Node crash while processing                   |
+|   5    | Fail on epoll       | Socket problem                                |
+|   6    | Invalid message     | Sending message has wrong format              |
+|   7    | Fail on join thread | client_thread fail on recycling thread        |
+|   8   | epoll event error  | Node crash while processing                   |
+|   9   | SSL_read fail  | SSL_read fail                   |
+|   10   | Error Message  | Reply is error message                   |
 
 ## Message and Reply
-* You can't send empty message, or you will get error flag `7`.
+* You can't send empty message, or you will get error flag `6`.
 * Reply start with `0` is error message. If reply is empty, something wrong.
 
 ## Methods (`client_core` and `client_thread`)
@@ -73,15 +73,6 @@ hast has two client class, `client_core` and `client_thread`. `client_core` is t
 
 * **join** (*short int* &`location_index`)
   * Make sure all sendings to `location_index` is complete.
-  * Return: ( *bool* ) `true` is all sending success, else is `false`.
-
-* **join_store** (*short int* &`location_index`)
-  * Make sure all sendings which are sent by `fireNstore` to `location_index` is complete.
-  * Return: ( *bool* ) `true` is all sending success, else is `false`.
-
-
-* **join_forget** (*short int* &`location_index`)
-  * Make sure all sendings which are sent by `fireNforget` to `location_index` is complete.
   * Return: ( *bool* ) `true` is all sending success, else is `false`.
 
 * **multi_con** (*short int* &`location_index`, *short int unsigned* `amount`)
