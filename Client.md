@@ -1,7 +1,4 @@
 
-## Introduction
-hast has two client class, `client_core` and `client_thread`. `client_core` is the simple one without multi-threading. `client_thread` is multi-threading class for more complex usage.
-
 ## Error Flag
 
 | Return | What's Wrong        | Possible Reason                               |
