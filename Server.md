@@ -1,5 +1,3 @@
-## Introduction
-hast has two server class, `unix_server` and `tcp_server`. `unix_server` open an unix-domain socket to receive messages. `tcp_server` open a TCP/IP port to receive messages.
 
 ## Public Members
 
@@ -62,9 +60,21 @@ hast has two server class, `unix_server` and `tcp_server`. `unix_server` open an
   * Server build a unix-domain socket to receive connection. Socket file will be the same with `file_name` with `.socket` extension. `max` stand for maximum amount of thread can this server use. Default is 2 threads.
   * Return: ( *bool* )
 
+## Methods (Only for `unix_server_tls`)
+
+* **init** (*const char** `crt`, *const char** `key`, *const char** `file_name`, *short int unsigned* `max` = 2)
+  * `crt` is the certificate file, and `key` is the key file.
+  * Return: ( *bool* )
+
 ## Methods (Only for `tcp_server`)
 
 * **init** (*std::string* `port`, *short int unsigned* `max` = 2)
   * Server build a TCP/IP port at `port` to receive connection. `max` stand for maximum amount of thread can this server use. Default is 2 threads.
+  * Return: ( *bool* )
+
+## Methods (Only for `tcp_server_tls`)
+
+* **init** (*const char** `crt`, *const char** `key`, *std::string* `port`, *short int unsigned* `max` = 2)
+  * `crt` is the certificate file, and `key` is the key file.
   * Return: ( *bool* )
 
