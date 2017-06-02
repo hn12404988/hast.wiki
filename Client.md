@@ -70,7 +70,7 @@
 
 * **join** (*short int* &`location_index`)
   * Make sure all sendings to `location_index` is complete.
-  * Return: ( *bool* ) `true` is all sending success, else is `false`.
+  * Return: ( *void* ) 
 
 * **multi_con** (*short int* &`location_index`, *short int unsigned* `amount`)
   * Build `amount` of  runners (socket) to `location_index`. 
